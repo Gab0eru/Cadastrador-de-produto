@@ -5,6 +5,9 @@
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
     "types": ["vite/client"],
+    "allowJs": true,
+    "checkJs": false,
+    "outDir" : "./dist",
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 

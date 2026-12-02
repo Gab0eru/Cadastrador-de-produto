@@ -17,7 +17,7 @@ function Carregamento() {
 
   return(
     <div className="loading">
-        <h1>Carregando...</h1>
+        <h1>Procurando produtos...</h1>
     </div>
   );
 }

@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 import ProdutoCard from '../components/CardProduto';
-import Carregamento from '../components/carregamento';
-
 import Produto from '../models/produtos';
 
 import '../App.css';
 
-function Cadastro({produtos, setProdutos}) {
+function Cadastro({Produtos, setProdutos}) {
   const [imagem, setImagem] = useState(null);
   const [nome, setNome] = useState('');
   const [preco, setPreco] = useState('');
@@ -23,7 +21,7 @@ function Cadastro({produtos, setProdutos}) {
       preco,
       descricao
     );
-    setProdutos([...produtos, produto]);
+    setProdutos([...Produtos, produto]);
     setImagem(null);
     setNome('');
     setPreco('');
@@ -32,7 +30,6 @@ function Cadastro({produtos, setProdutos}) {
 
   return(
     <>
-      <Carregamento/>
       <h1>Cadatrador de produtos</h1>
       <Link to="/biblioteca" className='link'>
         Ver biblioteca
@@ -56,7 +53,7 @@ function Cadastro({produtos, setProdutos}) {
         </div>
       <section id='lista'>
         <ul>
-          {produtos.map((produto, index) =>(<ProdutoCard key={index} produto={produto} />))}
+          {Produtos.map((Produto, index) =>(<ProdutoCard key={index} Produto={Produto} />))}
         </ul>
       </section>
     </>
