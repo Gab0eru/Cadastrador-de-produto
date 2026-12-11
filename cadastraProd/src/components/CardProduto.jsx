@@ -1,27 +1,28 @@
 /**REPRESENTAÇÃO VISUAL DO CARD**/
 import {useEffect, useState} from 'react';
+import Produto from '../models/produtos';
 import '../App.css';
-function ProdutoCard({produto}){
-    const [imagemUrl, setImagemUrl] = useState(null);
+function ProdutoCard({Produto}){
+    const [url, setUrl] = useState(null);
     useEffect(() => {
-        if(!produto.imagem){
-            setImagemUrl(null);
+        if(!Produto.url){
+            setUrl(null);
             return;
         }
-        const url = URL.createObjectURL(produto.imagem);
-        setImagemUrl(url);
-        return () => URL.revokeObjectURL(url);
-    }, [produto.imagem]);
+            const url = URL.createObjectURL(Produto.url);
+            setImagem(url);
+            return () => URL.revokeObjectURL(url);
+    }, [Produto.url]);
 
     return(
         <li className="card">
             <div className="card__imagem">
-                {imagemUrl && (<img src={imagemUrl} alt={produto.nome} />)}
+                {url && (<img src={url} alt={Produto.nome} />)}
             </div>
             <div className="elementos">
-                <p className="card__nome">{produto.nome}</p>
-                <p className="card__preco">R${produto.preco}</p>
-                <p className="card__descricao">{produto.descricao}</p>
+                <p className="card__nome">{Produto.nome}</p>
+                <p className="card__preco">R${Produto.preco}</p>
+                <p className="card__descricao">{Produto.descricao}</p>
             </div>
         </li>
     )

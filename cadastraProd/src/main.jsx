@@ -3,12 +3,12 @@ import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter,  Routes, Route } from 'react-router'
 
-import Cadastro from './pages/App.tsx'
-import BibliotecaProd from './pages/biblbioteca.tsx'
+import Cadastro from './pages/App.jsx'
+import BibliotecaProd from './pages/biblbioteca.jsx'
 
 import './App.css'
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <App />

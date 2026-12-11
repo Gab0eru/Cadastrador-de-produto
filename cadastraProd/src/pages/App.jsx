@@ -3,11 +3,12 @@ import { Link } from 'react-router';
 
 import ProdutoCard from '../components/CardProduto';
 import Produto from '../models/produtos';
+import Carregamento from '../components/carregamento';
 
 import '../App.css';
 
-function Cadastro({Produtos, setProdutos}) {
-  const [imagem, setImagem] = useState(null);
+function Cadastro({produtos, setProdutos}) {
+  const [url, setUrl] = useState(null);
   const [nome, setNome] = useState('');
   const [preco, setPreco] = useState('');
   const [descricao, setDescricao] = useState('');
@@ -16,13 +17,13 @@ function Cadastro({Produtos, setProdutos}) {
     e.preventDefault();
 
     const produto = new Produto(
-      imagem,
+      url,
       nome,
       preco,
       descricao
     );
-    setProdutos([...Produtos, produto]);
-    setImagem(null);
+    setProdutos([...produtos, produto]);
+    setUrl(null);
     setNome('');
     setPreco('');
     setDescricao('');
@@ -30,6 +31,7 @@ function Cadastro({Produtos, setProdutos}) {
 
   return(
     <>
+    <Carregamento/>
       <h1>Cadatrador de produtos</h1>
       <Link to="/biblioteca" className='link'>
         Ver biblioteca
@@ -40,7 +42,7 @@ function Cadastro({Produtos, setProdutos}) {
           <form onSubmit={criaProd}>
             <label className='template__imagem'>
               Escolher imagem:
-              <input type='file' accept='image/*' placeholder='Imagem:' onChange={(e) => setImagem(e.target.files[0])}/>
+              <input type='file' accept='image/*' placeholder='Imagem:' onChange={(e) => setUrl(e.target.files[0])}/>
             </label>
             <input className='template__nome' required type='text' placeholder='Nome:' value={nome} onChange={(e) => setNome(e.target.value)}/>
             <input className='template__preco' required type='number' placeholder='Preço:' value={preco} onChange={(e) => setPreco(e.target.value)}/>
@@ -53,7 +55,7 @@ function Cadastro({Produtos, setProdutos}) {
         </div>
       <section id='lista'>
         <ul>
-          {Produtos.map((Produto, index) =>(<ProdutoCard key={index} Produto={Produto} />))}
+          {produtos.map((produtos, index) =>(<ProdutoCard key={index} produtos={produtos} />))}
         </ul>
       </section>
     </>
