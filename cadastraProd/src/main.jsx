@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter,  Routes, Route } from 'react-router'
 
 import Cadastro from './pages/App.jsx'
-import BibliotecaProd from './pages/biblbioteca.jsx'
+import BibliotecaProd from './pages/biblioteca.jsx'
 
 import './App.css'
 

@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 import ProdutoCard from '../components/CardProduto';
-import Produto from '../models/produtos';
 import Carregamento from '../components/carregamento';
+import Produto from '../models/produtos';
 
 import '../App.css';
 
 function Cadastro({produtos, setProdutos}) {
-  const [url, setUrl] = useState(null);
+  const [imagem, setImagem] = useState(null);
   const [nome, setNome] = useState('');
   const [preco, setPreco] = useState('');
   const [descricao, setDescricao] = useState('');
@@ -17,13 +17,13 @@ function Cadastro({produtos, setProdutos}) {
     e.preventDefault();
 
     const produto = new Produto(
-      url,
+      imagem,
       nome,
       preco,
       descricao
     );
-    setProdutos([...produtos, produto]);
-    setUrl(null);
+    setProdutos((anteriores) => [...anteriores, produto]);
+    setImagem(null);
     setNome('');
     setPreco('');
     setDescricao('');
@@ -42,7 +42,7 @@ function Cadastro({produtos, setProdutos}) {
           <form onSubmit={criaProd}>
             <label className='template__imagem'>
               Escolher imagem:
-              <input type='file' accept='image/*' placeholder='Imagem:' onChange={(e) => setUrl(e.target.files[0])}/>
+              <input type='file' accept='image/*' placeholder='Imagem:' onChange={(e) => setImagem(e.target.files[0])}/>
             </label>
             <input className='template__nome' required type='text' placeholder='Nome:' value={nome} onChange={(e) => setNome(e.target.value)}/>
             <input className='template__preco' required type='number' placeholder='Preço:' value={preco} onChange={(e) => setPreco(e.target.value)}/>
@@ -55,7 +55,7 @@ function Cadastro({produtos, setProdutos}) {
         </div>
       <section id='lista'>
         <ul>
-          {produtos.map((produtos, index) =>(<ProdutoCard key={index} produtos={produtos} />))}
+          {produtos.map((produto, index) => (<ProdutoCard key={index} produto={produto} />))}
         </ul>
       </section>
     </>

@@ -6,7 +6,7 @@ import Produto from '../models/produtos';
 
 import { Link } from 'react-router';
 import '../biblioteca.css';
-function BibliotecaProd({produtoCard}){
+function BibliotecaProd({produtos = []}){
     const todosProdutos = [
         ...produtosIniciais,
         ...produtos,
@@ -21,7 +21,7 @@ function BibliotecaProd({produtoCard}){
                     </Link>
                 <p className='divisa'>Lista de produtos já cadastrados</p>                
                     <div className="biblioteca__produtos">
-                        {todosProdutos.map((Produtos, index) => (<ProdutoCard key={index} Produtos={Produtos} />))};
+                        {todosProdutos.map((produto, index) => (<ProdutoCard key={index} produto={produto} />))}
                     </div>
             </section>    
         </>

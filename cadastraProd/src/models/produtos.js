@@ -1,10 +1,10 @@
 /**FAZ A ESTRUTURAÇÃO DOS DADOS**/ 
 class Produto{
-    constructor(url, nome, preco, descricao) {
-        this.url = url;
+    constructor(imagem, nome, preco, descricao) {
+        this.imagem = imagem;
         this.nome = nome;
         this.preco = preco;
         this.descricao = descricao;
     }
 }
-export default Produto
+export default Produto;
